@@ -256,7 +256,9 @@ return [
         'notifiable' => Notifiable::class,
 
         'mail' => [
-            'to' => env('BACKUP_ALERT_EMAIL', env('CLINIC_CONTACT_EMAIL', 'info@rehletsehha.com')),
+            // `?:` not a default argument: .env.example ships BACKUP_ALERT_EMAIL= blank,
+            // and a blank value would otherwise reach the backup package as '' and stop the app booting.
+            'to' => env('BACKUP_ALERT_EMAIL') ?: env('CLINIC_CONTACT_EMAIL') ?: 'info@rehletsehha.com',
 
             'from' => [
                 'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
